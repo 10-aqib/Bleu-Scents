@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
-const DATA = process.env.DATA_DIR || path.join(ROOT, 'data');
+const DATA = process.env.DATA_DIR || (process.env.VERCEL ? '/tmp/bleu-data' : path.join(ROOT, 'data'));
 const PORT = process.env.PORT || 3000;
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
 
