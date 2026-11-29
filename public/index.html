@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bleu Scents | Luxury Perfumes Made in Pakistan</title>
+  <meta name="description" content="Bleu Scents: long-lasting luxury Eau de Parfum crafted in Pakistan. Free delivery nationwide, cash on delivery, JazzCash and EasyPaisa.">
+  <meta name="theme-color" content="#060a18">
+  <meta property="og:title" content="Bleu Scents | Luxury Perfumes Made in Pakistan">
+  <meta property="og:description" content="Long-lasting Eau de Parfum. Cash on delivery all over Pakistan.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a18'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' text-anchor='middle' fill='%23e3c27a'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">BLEU</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <div class="topbar">Free delivery all over Pakistan on orders above Rs 5,000 &nbsp;·&nbsp; Cash on Delivery available</div>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+      </button>
+      <a href="#top" class="logo">BLEU<span>SCENTS</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#collection">Collection</a>
+        <a href="#lab">Scent Lab</a>
+        <a href="#story">Our Story</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas class="hero-canvas" id="heroCanvas" aria-label="Interactive 3D perfume bottle"></canvas>
+      <div class="hero-vignette"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="urdu" id="heroUrdu">شاہی نیلا</span> Crafted in Pakistan</p>
+          <h1>Luxury you can <em>feel</em>, scent that <em>stays.</em></h1>
+          <p class="lead" id="heroTagline">Our signature. Cool sea air over warm cedar.</p>
+          <div class="hero-actions">
+            <a href="#collection" class="btn btn-gold">Shop the Collection</a>
+            <button class="btn btn-ghost" id="heroQuick">View <span id="heroName">Bleu Royale</span></button>
+          </div>
+          <div class="hero-switch" id="heroSwitch" role="tablist" aria-label="Featured fragrances"></div>
+          <ul class="hero-stats">
+            <li><strong>10h+</strong><span>Longevity</span></li>
+            <li><strong>25%</strong><span>Oil concentration</span></li>
+            <li><strong>50k+</strong><span>Happy customers</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero-hint">Drag to rotate</div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Eau de Parfum</span><i>✦</i><span>Cash on Delivery</span><i>✦</i><span>Imported French Oils</span><i>✦</i><span>Delivery in 2–4 Days</span><i>✦</i><span>Easy Exchange</span><i>✦</i><span>JazzCash · EasyPaisa</span><i>✦</i>
+        <span>Eau de Parfum</span><i>✦</i><span>Cash on Delivery</span><i>✦</i><span>Imported French Oils</span><i>✦</i><span>Delivery in 2–4 Days</span><i>✦</i><span>Easy Exchange</span><i>✦</i><span>JazzCash · EasyPaisa</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- COLLECTION -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The Collection</p>
+          <h2>Eight scents. <em>One obsession.</em></h2>
+          <p class="muted">Every bottle is an Eau de Parfum with 25% concentrated oils, blended and filled in Lahore.</p>
+        </div>
+        <div class="filters" id="filters" role="tablist">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="men">For Him</button>
+          <button class="chip" data-filter="women">For Her</button>
+          <button class="chip" data-filter="unisex">Unisex</button>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- SCENT LAB -->
+    <section class="section lab" id="lab">
+      <div class="container lab-inner">
+        <div class="lab-stage">
+          <canvas id="labCanvas" aria-label="3D bottle viewer"></canvas>
+          <div class="lab-ring"></div>
+        </div>
+        <div class="lab-info">
+          <p class="eyebrow">Scent Lab · 360° View</p>
+          <h2 id="labName">Bleu Royale</h2>
+          <p class="lab-family" id="labFamily">Aquatic Woody</p>
+          <p class="muted" id="labDesc"></p>
+          <div class="pyramid" id="labNotes"></div>
+          <div class="meters" id="labMeters"></div>
+          <div class="lab-picker" id="labPicker"></div>
+          <div class="lab-buy">
+            <span class="price" id="labPrice"></span>
+            <button class="btn btn-gold" id="labAdd">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY / FEATURES -->
+    <section class="section story" id="story">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Why Bleu</p>
+          <h2>Made in Pakistan. <em>Made to impress.</em></h2>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg></div>
+            <h3>Lasts all day</h3>
+            <p>High 25% oil concentration for 8–12 hours of wear, even in Pakistani heat.</p>
+          </article>
+          <article class="feature">
+            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/></svg></div>
+            <h3>Imported oils</h3>
+            <p>Premium fragrance oils sourced from Grasse, France, blended by local perfumers.</p>
+          </article>
+          <article class="feature">
+            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+            <h3>Nationwide delivery</h3>
+            <p>Delivered in 2–4 working days to every city, from Karachi to Gilgit.</p>
+          </article>
+          <article class="feature">
+            <div class="f-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+            <h3>Pay your way</h3>
+            <p>Cash on Delivery, JazzCash, EasyPaisa or bank transfer. Open parcel before you pay.</p>
+          </article>
+        </div>
+
+        <div class="gift">
+          <div class="gift-copy">
+            <p class="eyebrow">Gift Box</p>
+            <h3>The Discovery Set</h3>
+            <p class="muted">Can't choose? Try four 10ml minis in a magnetic gift box. Perfect for Eid, weddings and birthdays.</p>
+            <div class="gift-price"><span class="price">Rs 3,499</span><s>Rs 4,800</s></div>
+            <button class="btn btn-gold" id="giftAdd">Add Gift Set</button>
+          </div>
+          <div class="gift-visual" aria-hidden="true">
+            <div class="box"><div class="box-lid">BLEU</div><div class="box-ribbon"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Reviews</p>
+          <h2>Loved across <em>Pakistan.</em></h2>
+          <p class="muted"><span class="stars">★★★★★</span> 4.9 average from 3,200+ reviews</p>
+        </div>
+        <div class="reviews">
+          <figure class="review"><span class="stars">★★★★★</span><blockquote>Bleu Royale lasts my whole office day and people keep asking what I'm wearing. Better than imported perfumes at triple the price.</blockquote><figcaption><b>Hamza R.</b> · Lahore</figcaption></figure>
+          <figure class="review"><span class="stars">★★★★★</span><blockquote>Wore Mughal Rose to my cousin's mehndi. Got so many compliments. The bottle looks so premium on my dressing table.</blockquote><figcaption><b>Ayesha K.</b> · Karachi</figcaption></figure>
+          <figure class="review"><span class="stars">★★★★★</span><blockquote>Oud-e-Lahore is a beast. Two sprays and it lasted till the next morning. Delivery came in 2 days with COD.</blockquote><figcaption><b>Usman T.</b> · Islamabad</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container narrow">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Good to <em>know.</em></h2>
+        </div>
+        <details><summary>How long do Bleu perfumes last?</summary><p>All our fragrances are Eau de Parfum with 25% oil concentration. Most last 8–12 hours on skin and even longer on clothes.</p></details>
+        <details><summary>How much is delivery and how long does it take?</summary><p>Delivery is free on orders above Rs 5,000. Below that it's a flat Rs 250 anywhere in Pakistan. Orders arrive in 2–4 working days.</p></details>
+        <details><summary>Can I check the parcel before paying?</summary><p>Yes. With Cash on Delivery you can open the parcel in front of the rider before paying.</p></details>
+        <details><summary>What if I don't like the scent?</summary><p>Unopened bottles can be exchanged within 7 days. If anything arrives damaged we replace it free of charge.</p></details>
+        <details><summary>Do you offer wholesale or corporate gifting?</summary><p>Yes. Message us on WhatsApp for bulk and corporate pricing with custom gift boxes.</p></details>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section newsletter">
+      <div class="container narrow center">
+        <p class="eyebrow">Join the Club</p>
+        <h2>Get <em>10% off</em> your first order</h2>
+        <p class="muted">New launches, Eid offers and early access. No spam.</p>
+        <form class="news-form" id="newsForm">
+          <input type="email" name="email" required placeholder="Your email address" aria-label="Email address">
+          <button class="btn btn-gold" type="submit">Subscribe</button>
+        </form>
+        <p class="form-msg" id="newsMsg" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="logo">BLEU<span>SCENTS</span></a>
+        <p class="muted">Luxury Eau de Parfum, proudly crafted in Pakistan.</p>
+        <p class="urdu big">خوشبو جو یاد رہے</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#collection" data-goto="men">For Him</a>
+        <a href="#collection" data-goto="women">For Her</a>
+        <a href="#collection" data-goto="unisex">Unisex</a>
+        <a href="#story">Gift Sets</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#faq">Shipping &amp; Delivery</a>
+        <a href="#faq">Exchange Policy</a>
+        <a href="#" class="wa-link">Track Order</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="#" class="wa-link">WhatsApp: 0300 0000000</a>
+        <a href="mailto:hello@bleuscents.pk">hello@bleuscents.pk</a>
+        <p class="muted small">Mon–Sat, 11am–9pm PKT</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Bleu Scents. All rights reserved.</span>
+      <span class="pay">COD · JazzCash · EasyPaisa · Bank Transfer</span>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-float wa-link" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>
+  </a>
+
+  <!-- CART DRAWER -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cart" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Your Bag</h3>
+      <button class="icon-btn" data-close aria-label="Close bag"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="ship-bar"><p id="shipMsg"></p><div class="track"><span id="shipFill"></span></div></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="row"><span>Subtotal</span><b id="cartSubtotal">Rs 0</b></div>
+      <div class="row muted"><span>Delivery</span><span id="cartShip">Rs 0</span></div>
+      <div class="row total"><span>Total</span><b id="cartTotal">Rs 0</b></div>
+      <button class="btn btn-gold block" id="checkoutBtn">Checkout</button>
+      <button class="btn btn-ghost block" id="waOrderBtn">Order on WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- QUICK VIEW -->
+  <div class="modal" id="quick" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qvName">
+    <div class="modal-box quick-box">
+      <button class="icon-btn modal-close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="qv-stage"><canvas id="qvCanvas" aria-label="3D bottle"></canvas><span class="hero-hint static">Drag to rotate</span></div>
+      <div class="qv-info">
+        <p class="eyebrow" id="qvFamily"></p>
+        <h2 id="qvName"></h2>
+        <p class="urdu" id="qvUrdu"></p>
+        <p class="muted" id="qvDesc"></p>
+        <div class="pyramid compact" id="qvNotes"></div>
+        <div class="sizes" id="qvSizes"></div>
+        <div class="qty-row">
+          <div class="qty" id="qvQty"><button data-d="-1" aria-label="Decrease">−</button><span>1</span><button data-d="1" aria-label="Increase">+</button></div>
+          <button class="btn btn-gold grow" id="qvAdd">Add to Bag</button>
+        </div>
+        <p class="small muted">✓ Cash on Delivery &nbsp; ✓ 2–4 day delivery &nbsp; ✓ 7-day exchange</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div class="modal" id="checkout" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+    <div class="modal-box checkout-box">
+      <button class="icon-btn modal-close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div id="coFormWrap">
+        <h2 id="coTitle">Checkout</h2>
+        <form id="coForm" novalidate>
+          <div class="field-grid">
+            <label>Full name<input name="name" required autocomplete="name" placeholder="Ali Khan"></label>
+            <label>Phone<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX"></label>
+            <label class="full">Email (optional)<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+            <label>City
+              <select name="city" required>
+                <option value="">Select city</option>
+                <option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Rawalpindi</option>
+                <option>Faisalabad</option><option>Multan</option><option>Peshawar</option><option>Quetta</option>
+                <option>Sialkot</option><option>Gujranwala</option><option>Hyderabad</option><option>Abbottabad</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Postal code (optional)<input name="postal" inputmode="numeric" placeholder="54000"></label>
+            <label class="full">Full address<textarea name="address" required rows="2" placeholder="House #, street, area"></textarea></label>
+          </div>
+          <fieldset class="pay-options">
+            <legend>Payment method</legend>
+            <label><input type="radio" name="payment" value="cod" checked><span>Cash on Delivery</span></label>
+            <label><input type="radio" name="payment" value="jazzcash"><span>JazzCash</span></label>
+            <label><input type="radio" name="payment" value="easypaisa"><span>EasyPaisa</span></label>
+            <label><input type="radio" name="payment" value="bank"><span>Bank Transfer</span></label>
+          </fieldset>
+          <div class="co-summary" id="coSummary"></div>
+          <p class="form-msg error" id="coMsg" role="alert"></p>
+          <button class="btn btn-gold block" type="submit" id="coSubmit">Place Order</button>
+        </form>
+      </div>
+      <div class="co-done" id="coDone" hidden>
+        <div class="tick">✓</div>
+        <h2>Shukriya! Order placed.</h2>
+        <p class="muted">Your order <b id="coId"></b> is confirmed. We'll call you on <b id="coPhone"></b> to verify before dispatch.</p>
+        <p class="muted small" id="coPayNote"></p>
+        <button class="btn btn-gold" data-close>Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

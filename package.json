@@ -1,0 +1,15 @@
+{
+  "name": "bleu-scents",
+  "version": "1.0.0",
+  "description": "Bleu Scents: luxury Pakistani perfume store with real-time 3D bottles",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
