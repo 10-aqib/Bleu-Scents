@@ -4,6 +4,9 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
+import products from './public/data/products.json' with { type: 'json' };
+import gifts from './public/data/gifts.json' with { type: 'json' };
+import config from './public/data/config.json' with { type: 'json' };
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -31,14 +34,9 @@ const db = {
   }
 };
 
-const catalog = async () => {
-  const [products, gifts, config] = await Promise.all([
-    readJSON(path.join(PUBLIC, 'data/products.json'), []),
-    readJSON(path.join(PUBLIC, 'data/gifts.json'), []),
-    readJSON(path.join(PUBLIC, 'data/config.json'), {})
-  ]);
-  return { products, gifts, config };
-};
+// Static imports so serverless bundlers always include the catalogue
+const CATALOG = { products, gifts, config };
+const catalog = async () => CATALOG;
 
 // Simple per-IP rate limit for write endpoints
 const hits = new Map();
